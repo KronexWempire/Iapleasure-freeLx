@@ -1,0 +1,545 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Criadoras de Conteúdo IA</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Roboto',sans-serif;}
+
+body{
+background:#121212;
+color:#fff;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+padding:40px 20px;
+}
+
+h1{
+font-size:2.5rem;
+margin-bottom:40px;
+color:#ff3366;
+text-align:center;
+}
+
+.creator-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:30px;
+width:100%;
+max-width:1200px;
+}
+
+.creator-card{
+background:#1e1e1e;
+border-radius:16px;
+overflow:hidden;
+box-shadow:0 5px 20px rgba(0,0,0,0.5);
+display:flex;
+flex-direction:column;
+transition:.3s;
+}
+
+.creator-card:hover{
+transform:translateY(-5px);
+box-shadow:0 10px 30px rgba(0,0,0,0.7);
+}
+
+.creator-photo{
+width:100%;
+height:250px;
+background-size:cover;
+background-position:center;
+position:relative;
+}
+
+.creator-content{
+padding:20px;
+flex:1;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+}
+
+.creator-name{
+font-size:1.5rem;
+font-weight:700;
+margin-bottom:10px;
+color:#ff6699;
+}
+
+.creator-bio{
+font-size:.95rem;
+margin-bottom:15px;
+line-height:1.4;
+color:#ccc;
+}
+
+.pack{
+background:#2a2a2a;
+padding:10px;
+border-radius:10px;
+margin-bottom:10px;
+display:flex;
+align-items:center;
+gap:10px;
+cursor:pointer;
+}
+
+.pack.selected{background:#ff3366;}
+
+.pack-img{
+width:60px;
+height:60px;
+border-radius:8px;
+background-size:cover;
+background-position:center;
+}
+
+.acquire-btn{
+display:block;
+text-align:center;
+background:#555;
+color:#aaa;
+padding:12px;
+border-radius:12px;
+font-weight:700;
+text-decoration:none;
+pointer-events:none;
+}
+
+.acquire-btn.active{
+background:#ff3366;
+color:#fff;
+pointer-events:auto;
+}
+
+.promo-badge{
+position:absolute;
+top:10px;
+left:10px;
+background:#ff0000;
+padding:6px 10px;
+border-radius:8px;
+font-size:12px;
+font-weight:700;
+animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+0%{opacity:1;}
+50%{opacity:.4;}
+100%{opacity:1;}
+}
+
+.countdown{
+margin-top:10px;
+font-size:14px;
+color:#ffcc00;
+text-align:center;
+font-weight:700;
+}
+
+/* AGE GATE */
+
+#age-gate{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#000;
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:9999;
+}
+
+.age-box{
+background:#1e1e1e;
+padding:40px;
+border-radius:16px;
+text-align:center;
+max-width:400px;
+}
+
+.age-buttons{
+display:flex;
+flex-direction:column;
+gap:15px;
+margin-top:20px;
+}
+
+.age-buttons button{
+padding:12px;
+border:none;
+border-radius:10px;
+font-weight:700;
+cursor:pointer;
+}
+
+#age-yes{background:#ff3366;color:#fff;}
+#age-no{background:#444;color:#fff;}
+
+/* PAYMENT SCREEN */
+
+#payment-info{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#000;
+display:none;
+align-items:center;
+justify-content:center;
+z-index:9998;
+padding:20px;
+}
+
+.payment-box{
+background:#1e1e1e;
+border-radius:16px;
+padding:30px;
+max-width:900px;
+width:100%;
+text-align:center;
+}
+
+.payment-image img{
+width:100%;
+max-height:250px;
+object-fit:contain;
+margin-bottom:25px;
+}
+
+.payment-texts{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+margin-bottom:25px;
+}
+
+.payment-text{
+flex:1;
+background:#2a2a2a;
+padding:20px;
+border-radius:12px;
+text-align:left;
+}
+
+.payment-text h3{
+color:#ff3366;
+margin-bottom:10px;
+}
+
+#entendi-btn{
+background:#ff3366;
+color:#fff;
+border:none;
+padding:12px 25px;
+border-radius:10px;
+font-weight:700;
+cursor:pointer;
+}
+
+/* FOOTER */
+
+.site-footer{
+margin-top:60px;
+width:100%;
+max-width:1200px;
+background:#1a1a1a;
+border-radius:16px;
+padding:30px;
+}
+
+.footer-title{
+color:#ff3366;
+font-size:20px;
+margin-bottom:10px;
+}
+
+.footer-text{
+font-size:14px;
+color:#bbb;
+margin-bottom:10px;
+}
+
+.support-btn{
+display:inline-block;
+margin-top:20px;
+background:#ff3366;
+color:#fff;
+padding:12px 20px;
+border-radius:10px;
+text-decoration:none;
+font-weight:700;
+}
+
+.footer-bottom{
+margin-top:20px;
+font-size:12px;
+color:#777;
+text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div id="age-gate">
+<div class="age-box">
+<h2>🔞 Verificação de Idade</h2>
+<p>Este site contém conteúdo apenas para maiores de 18 anos.</p>
+<div class="age-buttons">
+<button id="age-yes">Tenho 18 anos ou mais</button>
+<button id="age-no">Sou menor</button>
+</div>
+</div>
+</div>
+
+<div id="payment-info">
+<div class="payment-box">
+
+<div class="payment-image">
+<img src="img/instrucao_pagamento.png">
+</div>
+
+<div class="payment-texts">
+
+<div class="payment-text">
+<h3>PAGAMENTO PELO MERCADO PAGO</h3>
+<p>Após pagar clique no X da página do Mercado Pago para voltar.</p>
+</div>
+
+<div class="payment-text">
+<h3>PAGAR POR OUTROS BANCOS</h3>
+<p>Copie o Pix, pague no seu banco e volte na aba do Mercado Pago.</p>
+</div>
+
+</div>
+
+<button id="entendi-btn">Entendi</button>
+
+</div>
+</div>
+
+<h1>IApleasure free Lxxx</h1>
+
+<div class="creator-grid">
+
+<!-- CRIADORA 1 -->
+<div class="creator-card">
+<div class="creator-photo" style="background-image:url('img/criadora1.png')"></div>
+
+<div class="creator-content">
+<div>
+
+<div class="creator-name">zanny chan</div>
+
+<div class="creator-bio">
+Idade:23 anos<br>
+Gostos:Anime,Música,Games
+</div>
+
+<div class="pack" data-link="https://mpago.la/2oEF4fY">
+<div class="pack-img" style="background-image:url('img/pack1_c1.png')"></div>
+Pack 1
+</div>
+
+<div class="pack" data-link="https://mpago.la/2ZmKypg">
+<div class="pack-img" style="background-image:url('img/pack2_c1.png')"></div>
+Pack 2
+</div>
+
+</div>
+
+<a href="#" class="acquire-btn">Adquirir Conteúdo</a>
+
+</div>
+</div>
+
+<!-- CRIADORA 2 -->
+
+<div class="creator-card">
+<div class="creator-photo" style="background-image:url('img/criadora2.png')"></div>
+
+<div class="creator-content">
+<div>
+
+<div class="creator-name">julia loirinha</div>
+
+<div class="creator-bio">
+Idade:21 anos<br>
+Gostos:Moda,Filmes,Fotografia
+</div>
+
+<div class="pack" data-link="https://mpago.la/1tejBWt">
+<div class="pack-img" style="background-image:url('img/pack1_c2.png')"></div>
+Pack 1
+</div>
+
+<div class="pack" data-link="https://mpago.la/18K2ZE8">
+<div class="pack-img" style="background-image:url('img/pack2_c2.png')"></div>
+Pack 2
+</div>
+
+</div>
+
+<a href="#" class="acquire-btn">Adquirir Conteúdo</a>
+
+</div>
+</div>
+
+<!-- CRIADORA 3 -->
+
+<div class="creator-card">
+
+<div class="creator-photo" style="background-image:url('img/criadora3.png')">
+<div class="promo-badge">🔥 OFERTA LIMITADA</div>
+</div>
+
+<div class="creator-content">
+
+<div>
+
+<div class="creator-name">pack de todas completo</div>
+
+<div class="creator-bio">
+Pack especial com todas criadoras
+</div>
+
+<div class="pack" data-link="https://mpago.la/19TUsmB">
+<div class="pack-img" style="background-image:url('img/pack_completo.png')"></div>
+Pack Completo
+</div>
+
+</div>
+
+<a href="#" class="acquire-btn">
+Conteúdo completo 50% OFF
+</a>
+
+<div class="countdown">
+Promoção termina em: <span id="timer">10:00</span>
+</div>
+
+</div>
+</div>
+
+</div>
+
+<footer class="site-footer">
+
+<div class="footer-title">Termos de Uso</div>
+
+<div class="footer-text">
+Este site contém conteúdo digital adulto destinado apenas para maiores de 18 anos.
+</div>
+
+<div class="footer-text">
+Após o pagamento o acesso é liberado através do link exibido na página de retorno.
+</div>
+
+<div class="footer-text">
+Caso tenha dificuldades entre em contato com o suporte oficial.
+</div>
+
+<a href="https://www.instagram.com/free.lxx?igsh=eXBmeTBjZ2t4Nmtz" class="support-btn" target="_blank">
+SUPORTE
+</a>
+
+<div class="footer-bottom">
+© 2026 Conteúdo digital
+</div>
+
+</footer>
+
+<script>
+
+let redirectLink=null;
+
+document.getElementById("age-yes").onclick=function(){
+document.getElementById("age-gate").style.display="none";
+}
+
+document.getElementById("age-no").onclick=function(){
+window.location.href="https://google.com";
+}
+
+const cards=document.querySelectorAll(".creator-card");
+
+cards.forEach(card=>{
+
+const packs=card.querySelectorAll(".pack");
+const btn=card.querySelector(".acquire-btn");
+
+packs.forEach(pack=>{
+
+pack.addEventListener("click",()=>{
+
+packs.forEach(p=>p.classList.remove("selected"));
+
+pack.classList.add("selected");
+
+btn.href=pack.dataset.link;
+
+btn.classList.add("active");
+
+});
+
+});
+
+});
+
+document.querySelectorAll(".acquire-btn").forEach(btn=>{
+
+btn.addEventListener("click",function(e){
+
+if(!btn.classList.contains("active")){
+e.preventDefault();
+alert("Escolha um pack primeiro!");
+return;
+}
+
+e.preventDefault();
+
+redirectLink=btn.href;
+
+document.getElementById("payment-info").style.display="flex";
+
+});
+
+});
+
+document.getElementById("entendi-btn").onclick=function(){
+
+window.location.href=redirectLink;
+
+}
+
+let time=600;
+
+function updateTimer(){
+
+const m=Math.floor(time/60);
+const s=time%60;
+
+document.getElementById("timer").innerText=
+m+":"+(s<10?"0"+s:s);
+
+if(time>0){time--;}
+
+}
+
+setInterval(updateTimer,1000);
+
+</script>
+
+</body>
+</html>
